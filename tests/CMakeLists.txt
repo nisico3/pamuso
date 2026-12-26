@@ -1,0 +1,3 @@
+add_executable(hitsound_test hitsound_test.c)
+target_link_libraries(hitsound_test PRIVATE pamuso)
+add_test(NAME hitsound_test COMMAND $<TARGET_FILE:hitsound_test>)
