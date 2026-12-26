@@ -6,10 +6,10 @@
 
 
 typedef enum pamuso_sampleset : int {
-    PAMUSO_SAMPLESET_NONE = 0x0,
-    PAMUSO_SAMPLESET_NORMAL = 0x1,
-    PAMUSO_SAMPLESET_SOFT = 0x2,
-    PAMUSO_SAMPLESET_DRUM = 0x4,
+    PAMUSO_SAMPLESET_NONE = 0,
+    PAMUSO_SAMPLESET_NORMAL = 1,
+    PAMUSO_SAMPLESET_SOFT = 2,
+    PAMUSO_SAMPLESET_DRUM = 3,
 } pamuso_sampleset;
 
 typedef struct pamuso_hitsample {
