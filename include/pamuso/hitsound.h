@@ -6,10 +6,10 @@
 
 
 typedef enum pamuso_hitsound : int {
-    PAMUSO_HITSOUND_NORMAL = 1,
-    PAMUSO_HITSOUND_WHISTLE = 2,
-    PAMUSO_HITSOUND_FINISH = 4,
-    PAMUSO_HITSOUND_CLAP = 8,
+    PAMUSO_HITSOUND_NORMAL = 0x1,
+    PAMUSO_HITSOUND_WHISTLE = 0x2,
+    PAMUSO_HITSOUND_FINISH = 0x4,
+    PAMUSO_HITSOUND_CLAP = 0x8,
 } pamuso_hitsound;
 
 [[nodiscard("pamuso_hitsound_add: return value discarded, hitsounds are unchanged")]]

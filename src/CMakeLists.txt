@@ -1,3 +1,3 @@
-add_library(pamuso hitsound.c)
+add_library(pamuso hitsound.c hitsample.c)
 target_include_directories(pamuso PUBLIC ${PROJECT_SOURCE_DIR}/include)
 target_compile_features(pamuso PUBLIC c_std_23)
