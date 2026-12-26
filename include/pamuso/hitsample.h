@@ -26,7 +26,7 @@ typedef struct pamuso_hitsample {
 // NOTE: You should never use mp3 for samples, but it check for it in case someone really needs mp3.
 // NOTE: see "pamuso/src/hitsample.c" for more details.
 
-[[nodiscard("pamuso_hitsample_default: return value discarded")]]
+[[nodiscard("pamuso_hitsample_file_is_valid: return value discarded")]]
 bool pamuso_hitsample_file_is_valid(const char* file_extension);
 
 
