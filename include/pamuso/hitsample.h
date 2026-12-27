@@ -12,9 +12,13 @@ typedef enum pamuso_sampleset : int {
     PAMUSO_SAMPLESET_DRUM = 3,
 } pamuso_sampleset;
 
-typedef struct pamuso_hitsample {
+typedef struct pamuso_hitsample_set {
     int normal_set;
     int addition_set;
+} pamuso_hitsample_set;
+
+typedef struct pamuso_hitsample {
+    pamuso_hitsample_set hitset;
     int index;
     int volume;
     const char* filename;

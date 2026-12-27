@@ -3,8 +3,6 @@
 
 #include <pamuso/hitsample.h>
 
-void printSuccess(const char* testName);
-
 int main(void) {
 
     #define EXPECTED_VALID true
@@ -16,7 +14,7 @@ int main(void) {
             printf("Test pamuso_hitsample_file_is_valid failed: expected: %d but found: %d\n", EXPECTED_VALID, result);
             return EXIT_FAILURE;
         }
-        printSuccess(validFiles[i]);
+        printf("Test %s: passed\n", validFiles[i]);
     }
 
     #define EXPECTED_INVALID false
@@ -28,15 +26,10 @@ int main(void) {
             printf("Test pamuso_hitsample_file_is_valid failed: expected: %d but found: %d\n", EXPECTED_INVALID, result);
             return EXIT_FAILURE;
         }
-        printSuccess(invalidFiles[i]);
+        printf("Test %s: passed\n", invalidFiles[i]);
     }
-    printSuccess("pamuso_hitsample_file_is_valid");
 
-
+    printf("Test pamuso_hitsample_file_is_valids: passed\n");
 
     return EXIT_SUCCESS;
-}
-
-void printSuccess(const char* testName) {
-    printf("Test %s: passed\n", testName);
 }

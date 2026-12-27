@@ -3,8 +3,6 @@
 
 #include <pamuso/hitsound.h>
 
-void printSuccess(const char* testName);
-
 int main(void) {
     int hitsoundTestObject = PAMUSO_HITSOUND_NORMAL;
 
@@ -17,7 +15,7 @@ int main(void) {
         printf("Test pamuso_hitsound_add failed: expected %d, got %d, off by %d\n", EXPECTED_ADD, hitsoundTestObject, incorrectBy);
         return EXIT_FAILURE;
     }
-    printSuccess("pamuso_hitsound_add");
+    printf("Test pamuso_hitsound_add: passed\n");
 
 
 
@@ -28,7 +26,7 @@ int main(void) {
         printf("Test pamuso_hitsound_remove failed: expected %d, got %d, off by %d\n", EXPECTED_REMOVE, hitsoundTestObject, incorrectBy);
         return EXIT_FAILURE;
     }
-    printSuccess("pamuso_hitsound_remove");
+    printf("Test pamuso_hitsound_remove: passed\n");
 
 
 
@@ -46,13 +44,9 @@ int main(void) {
         printf("Test pamuso_hitsound_has failed: expected %d, got false %d\n", EXPECTED_HAS_WHISTLE, hasWhistle);
         return EXIT_FAILURE;
     }
-    printSuccess("pamuso_hitsound_has");
+    printf("Test pamuso_hitsound_has: passed\n");
 
 
 
     return EXIT_SUCCESS;
-}
-
-void printSuccess(const char* testName) {
-    printf("Test %s: passed\n", testName);
 }
