@@ -10,9 +10,9 @@ pamuso is a C library meant to read and write osu! maps in the [`.osu` file form
 - [ ] Writing `.osu` files
 - [ ] Format version line
 - [ ] `[General]`: audio file, game mode and other map-wide options
-- [ ] `[Editor]`: saved editor settings
-- [ ] `[Metadata]`: song title, artist, beatmap creator, difficulty name, source, search tags, beatmap IDs
-- [ ] `[Difficulty]`: gameplay difficulty settings
+- [x] `[Editor]`: saved editor settings
+- [x] `[Metadata]`: song title, artist, beatmap creator, difficulty name, source, search tags, beatmap IDs
+- [x] `[Difficulty]`: gameplay difficulty settings
 - [ ] `[Events]`: backgrounds, videos, breaks, storyboards
 - [x] `[TimingPoints]`: tempo, slider velocity, default sounds
 - [ ] `[Colours]`: combo and slider colours
