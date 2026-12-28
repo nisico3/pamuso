@@ -3,6 +3,7 @@
 
 #include <stddef.h>
 #include "hitsample.h"
+#include "position.h"
 
 typedef enum pamuso_hitobject_type : int {
     PAMUSO_HITOBJECT_CIRCLE = 0x1,
@@ -20,14 +21,9 @@ typedef enum pamuso_curve_type : char {
     PAMUSO_CURVE_PERFECT_CIRCLE = 'P',
 } pamuso_curve_type;
 
-typedef struct pamuso_object_position {
-    int x;
-    int y;
-} pamuso_object_position;
-
 typedef struct pamuso_slider {
     char curve_type;
-    pamuso_object_position* curve_points;
+    pamuso_position* curve_points;
     size_t curve_points_count;
     int slides;
     double visual_length;
@@ -38,7 +34,7 @@ typedef struct pamuso_slider {
 } pamuso_slider;
 
 typedef struct pamuso_hitobject {
-    pamuso_object_position position;
+    pamuso_position position;
     int hit_time;
     int end_time;
     int type;
