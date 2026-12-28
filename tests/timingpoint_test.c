@@ -65,7 +65,7 @@ int main(void) {
     for (size_t i = 0; i < 4; i++) {
         int result = (int)pamuso_convert_to_bpm(beatLengths[i]);
         if (result != bpms[i]) {
-            printf("Test pamuso_convert_to_bpm failed: expected %f, got %f\n", bpms[i], result);
+            printf("Test pamuso_convert_to_bpm failed: expected %d, got %d\n", bpms[i], result);
             return EXIT_FAILURE;
         }
     }
