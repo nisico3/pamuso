@@ -6,19 +6,17 @@ pamuso is a C library meant to read and write osu! maps in the [`.osu` file form
 
 ## Features
 
-| Feature | Status | Notes |
-|---|---|---|
-| Reading `.osu` files | Missing | |
-| Writing `.osu` files | Missing | |
-| Format version line | Missing | |
-| `[General]`: audio file, game mode and other map-wide options | Missing | |
-| `[Editor]`: saved editor settings | Missing | |
-| `[Metadata]`: title, artist, creator and so on | Missing | |
-| `[Difficulty]`: gameplay difficulty settings | Missing | |
-| `[Events]`: backgrounds, videos, breaks, storyboards | Missing | |
-| `[TimingPoints]`: tempo, slider speed, default sounds | Missing | |
-| `[Colours]`: combo and slider colours | Missing | |
-| `[HitObjects]`: circles, sliders, spinners, holds | Present | Data types and flag helpers |
+- [ ] Reading `.osu` files
+- [ ] Writing `.osu` files
+- [ ] Format version line
+- [ ] `[General]`: audio file, game mode and other map-wide options
+- [ ] `[Editor]`: saved editor settings
+- [ ] `[Metadata]`: song title, artist, beatmap creator, difficulty name, source, search tags, beatmap IDs
+- [ ] `[Difficulty]`: gameplay difficulty settings
+- [ ] `[Events]`: backgrounds, videos, breaks, storyboards
+- [ ] `[TimingPoints]`: tempo, slider speed, default sounds
+- [ ] `[Colours]`: combo and slider colours
+- [x] `[HitObjects]`: circles, sliders, spinners, holds
 
 ## Requirements
 
