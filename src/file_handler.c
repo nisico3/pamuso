@@ -18,9 +18,19 @@ char* load_osu_file(const char* path) {
 
     char* content = size < 1 ? NULL : malloc((size_t)size + 1); // + 1 needed add a null terminator to the string
 
-    if (content != NULL) {
-        const size_t length = fread(content, sizeof(char), (size_t)size, osu_file);
-        content[length] = '\0';
+    if (content == NULL) {
+        fclose(osu_file);
+        return NULL;
+    }
+
+    const size_t length = fread(content, sizeof(char), (size_t)size, osu_file);
+    content[length] = '\0';
+
+    char* comment = content;
+    while ((comment = strstr(comment, "\n//")) != NULL) {
+        char* end = comment + 1;
+        end += strcspn(end, "\n");
+        memmove(comment, end, strlen(end) + 1);
     }
 
     fclose(osu_file);
