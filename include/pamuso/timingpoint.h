@@ -1,9 +1,10 @@
 #ifndef TIMINGPOINT_H
 #define TIMINGPOINT_H
 
-#include "effects.h"
-
-#include <stddef.h>
+typedef enum pamuso_effect : int {
+    PAMUSO_EFFECT_KIAI = 0x1,
+    PAMUSO_EFFECT_OMIT_BARLINE = 0x8,
+} pamuso_effect;
 
 typedef struct pamuso_timingpoint {
     double time;
@@ -13,13 +14,14 @@ typedef struct pamuso_timingpoint {
     int sample_index;
     int volume;
     bool uninherited;
-    pamuso_effects effects;
+    int effects;
 } pamuso_timingpoint;
 
-typedef struct pamuso_timingpoints_list {
-    pamuso_timingpoint* timingpoints;
-    size_t count;
-} pamuso_timingpoints_list;
+bool pamuso_has_kiai(int effects);
+int pamuso_set_kiai(int effects, bool kiai);
+
+bool pamuso_has_omit_barline(int effects);
+int pamuso_set_omit_barline(int effects, bool omit);
 
 double pamuso_convert_to_bpm(double beat_length);
 double pamuso_convert_to_beat_length(double bpm);
