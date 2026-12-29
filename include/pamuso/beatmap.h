@@ -12,6 +12,11 @@
 
 #include <stddef.h>
 
+typedef enum pamuso_beatmap_version : int {
+    PAMUSO_STABLE_VERSION = 14,
+    PAMUSO_LAZER_VERSION = 128,
+} pamuso_beatmap_version;
+
 typedef struct pamuso_beatmap {
     bool lazer_format_version;
     pamuso_general general;

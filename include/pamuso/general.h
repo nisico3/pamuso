@@ -27,6 +27,7 @@ typedef struct pamuso_general {
     char* audio_filename;
     int audio_lead_in;
     int preview_time;
+    int countdown_offset;
     int countdown;
     char* sample_set;
     float stack_leniency;
@@ -36,7 +37,6 @@ typedef struct pamuso_general {
     char* overlay_position;
     char* skin_preference;
     bool epilepsy_warning;
-    int countdown_offset;
     bool special_style;
     bool widescreen_storyboard;
     bool samples_match_playback_rate;
