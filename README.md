@@ -2,12 +2,12 @@
 
 pamuso is a C library meant to read and write osu! maps in the [`.osu` file format](https://osu.ppy.sh/wiki/en/Client/File_formats/osu_(file_format)).
 
-**Status:** in development, not ready yet.
+**Status:** v1.0 out!!!!! I'm pround to announce that lib feature complite, and yes reader and writer are slopped because i'm lazy, i will de-sloppify it at some point.
 
 ## Features
 
-- [ ] Reading `.osu` files
-- [ ] Writing `.osu` files
+- [x] Reading `.osu` files
+- [x] Writing `.osu` files
 - [x] Format version line
 - [x] `[General]`: audio file, game mode and other map-wide options
 - [x] `[Editor]`: saved editor settings
