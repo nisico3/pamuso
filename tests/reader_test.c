@@ -16,7 +16,7 @@ int main(void) {
     const pamuso_beatmap beatmap = pamuso_read_beatmap(TEST_FILE);
 
     const size_t counts[5] = { beatmap.editor.bookmarks_count, beatmap.events.breaks_count,
-        beatmap.timingpoints.count, beatmap.colors.combo_colours_count, beatmap.hitobjects.count };
+        beatmap.timingpoints.count, beatmap.colors.combo_colours.count, beatmap.hitobjects.count };
         const size_t expectedCounts[5] = { 5, 1, 42, 3, 934 };
         for (size_t i = 0; i < 5; i++) {
             if (counts[i] != expectedCounts[i]) {
@@ -71,7 +71,7 @@ int main(void) {
 
                         const pamuso_colour expectedColours[3] = { { 155, 247, 251 }, { 99, 247, 49 }, { 241, 203, 254 } };
                         for (size_t i = 0; i < 3; i++) {
-                            const pamuso_colour colour = beatmap.colors.combo_colours[i];
+                            const pamuso_colour colour = beatmap.colors.combo_colours.colours[i];
                             if (colour.red != expectedColours[i].red || colour.green != expectedColours[i].green
                                 || colour.blue != expectedColours[i].blue) {
                                 printf("Test colour %zu failed: got %d,%d,%d\n", i, colour.red, colour.green, colour.blue);

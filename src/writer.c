@@ -30,7 +30,7 @@ bool pamuso_write_beatmap(const char* file, const pamuso_beatmap* beatmap) {
     }
 
     size += editor.bookmarks_count * 16 + events.breaks_count * 32;
-    size += beatmap->timingpoints.count * 160 + colours.combo_colours_count * 48;
+    size += beatmap->timingpoints.count * 160 + colours.combo_colours.count * 48;
     for (size_t i = 0; i < beatmap->hitobjects.count; i++) {
         const pamuso_hitobject object = beatmap->hitobjects.hitobjects[i];
         size += 256 + object.slider.curve_points_count * 32;
@@ -113,11 +113,11 @@ bool pamuso_write_beatmap(const char* file, const pamuso_beatmap* beatmap) {
                point.sample_index, point.volume, point.uninherited, effects_bits);
     }
 
-    if (colours.combo_colours_count > 0 || colours.has_slider_track_color || colours.has_slider_border_color) {
+    if (colours.combo_colours.count > 0 || colours.has_slider_track_color || colours.has_slider_border_color) {
         APPEND("\n[Colours]\n");
     }
-    for (size_t i = 0; i < colours.combo_colours_count; i++) {
-        const pamuso_colour colour = colours.combo_colours[i];
+    for (size_t i = 0; i < colours.combo_colours.count; i++) {
+        const pamuso_colour colour = colours.combo_colours.colours[i];
         APPEND("Combo%zu : %d,%d,%d\n", i + 1, colour.red, colour.green, colour.blue);
     }
     if (colours.has_slider_track_color) {

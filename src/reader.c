@@ -351,12 +351,12 @@ pamuso_colours pamuso_read_colours(const char* file) {
         }
         if (strncmp(key, "Combo", strlen("Combo")) != 0) continue;
 
-        pamuso_colour* bigger = realloc(colours.combo_colours, (colours.combo_colours_count + 1) * sizeof(pamuso_colour));
+        pamuso_colour* bigger = realloc(colours.combo_colours.colours, (colours.combo_colours.count + 1) * sizeof(pamuso_colour));
         if (bigger == NULL) continue;
 
-        colours.combo_colours = bigger;
-        colours.combo_colours[colours.combo_colours_count] = colour;
-        colours.combo_colours_count++;
+        colours.combo_colours.colours = bigger;
+        colours.combo_colours.colours[colours.combo_colours.count] = colour;
+        colours.combo_colours.count++;
     }
 
     free(content);
