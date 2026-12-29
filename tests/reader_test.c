@@ -16,7 +16,7 @@ int main(void) {
     const pamuso_beatmap beatmap = pamuso_read_beatmap(TEST_FILE);
 
     const size_t counts[5] = { beatmap.editor.bookmarks_count, beatmap.events.breaks_count,
-        beatmap.timingpoints_count, beatmap.colors.combo_colours_count, beatmap.hitobjects_count };
+        beatmap.timingpoints.count, beatmap.colors.combo_colours_count, beatmap.hitobjects.count };
         const size_t expectedCounts[5] = { 5, 1, 42, 3, 934 };
         for (size_t i = 0; i < 5; i++) {
             if (counts[i] != expectedCounts[i]) {
@@ -54,14 +54,14 @@ int main(void) {
                             }
                         }
                         const size_t pointIndexes[4] = { 0, 3, 11, 41 };
-                        const double expectedPoints[4][8] = { { 132, 329.67032967033, 4, 2, 1, 60, 1, 0 },
-                        { 19912, -133.333333333333, 4, 2, 1, 60, 0, 0 }, { 47604, -76.9230769230769, 4, 2, 1, 100, 0, 1 },
-                        { 182110, -100, 4, 2, 0, 5, 0, 0 } };
+                        const double expectedPoints[4][9] = { { 132, 329.67032967033, 4, 2, 1, 60, 1, 0, 0 },
+                        { 19912, -133.333333333333, 4, 2, 1, 60, 0, 0, 0 }, { 47604, -76.9230769230769, 4, 2, 1, 100, 0, 1, 0 },
+                        { 182110, -100, 4, 2, 0, 5, 0, 0, 0 } };
                         for (size_t i = 0; i < 4; i++) {
-                            const pamuso_timingpoint point = beatmap.timingpoints[pointIndexes[i]];
-                            const double result[8] = { point.time, point.beat_length, point.meter, point.sample_set,
-                                point.sample_index, point.volume, point.uninherited, point.effects };
-                                for (size_t j = 0; j < 8; j++) {
+                            const pamuso_timingpoint point = beatmap.timingpoints.timingpoints[pointIndexes[i]];
+                            const double result[9] = { point.time, point.beat_length, point.meter, point.sample_set, point.sample_index,
+                                point.volume, point.uninherited, point.effects.kiai, point.effects.omit_barline };
+                                for (size_t j = 0; j < 9; j++) {
                                     if (result[j] != expectedPoints[i][j]) {
                                         printf("Test timingpoint %zu failed: expected %f, got %f\n", pointIndexes[i], expectedPoints[i][j], result[j]);
                                         return EXIT_FAILURE;
@@ -79,8 +79,8 @@ int main(void) {
                                 }
                         }
                         size_t types[4] = {};
-                        for (size_t i = 0; i < beatmap.hitobjects_count; i++) {
-                            const int type = beatmap.hitobjects[i].type;
+                        for (size_t i = 0; i < beatmap.hitobjects.count; i++) {
+                            const int type = beatmap.hitobjects.hitobjects[i].type;
                             if (pamuso_is_circle(type)) types[0]++;
                             if (pamuso_is_slider(type)) types[1]++;
                             if (pamuso_is_spinner(type)) types[2]++;
@@ -98,7 +98,7 @@ int main(void) {
                         const int expectedObjects[4][8] = { { 118, 0, 132, 0, 5, 6, 0, 3 }, { 147, 384, 12659, 0, 2, 0, 0, 0 },
                         { 256, 192, 114857, 116011, 12, 0, 0, 0 }, { 429, 237, 181945, 0, 1, 8, 3, 2 } };
                         for (size_t i = 0; i < 4; i++) {
-                            const pamuso_hitobject object = beatmap.hitobjects[objectIndexes[i]];
+                            const pamuso_hitobject object = beatmap.hitobjects.hitobjects[objectIndexes[i]];
                             const int result[8] = { object.position.x, object.position.y, object.hit_time, object.end_time, object.type,
                                 object.hitsounds, object.hitsample.hitset.normal_set, object.hitsample.hitset.addition_set };
                                 for (size_t j = 0; j < 8; j++) {
@@ -108,7 +108,7 @@ int main(void) {
                                     }
                                 }
                         }
-                        const pamuso_slider slider = beatmap.hitobjects[52].slider;
+                        const pamuso_slider slider = beatmap.hitobjects.hitobjects[52].slider;
                         if (slider.curve_points_count != 2 || slider.edge_sounds_count != 2 || slider.edge_sets_count != 2) {
                             printf("Test slider counts failed: got %zu, %zu, %zu\n", slider.curve_points_count,
                                    slider.edge_sounds_count, slider.edge_sets_count);

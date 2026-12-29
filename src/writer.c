@@ -29,9 +29,9 @@ bool pamuso_write_beatmap(const char* file, const pamuso_beatmap* beatmap) {
         size += strlen(texts[i]);
     }
     size += editor.bookmarks_count * 16 + events.breaks_count * 32;
-    size += beatmap->timingpoints_count * 160 + colours.combo_colours_count * 48;
-    for (size_t i = 0; i < beatmap->hitobjects_count; i++) {
-        const pamuso_hitobject object = beatmap->hitobjects[i];
+    size += beatmap->timingpoints.count * 160 + colours.combo_colours_count * 48;
+    for (size_t i = 0; i < beatmap->hitobjects.count; i++) {
+        const pamuso_hitobject object = beatmap->hitobjects.hitobjects[i];
         size += 256 + object.slider.curve_points_count * 32;
         size += object.slider.edge_sounds_count * 16 + object.slider.edge_sets_count * 32;
         if (object.hitsample.filename != NULL) size += strlen(object.hitsample.filename);
@@ -74,8 +74,8 @@ bool pamuso_write_beatmap(const char* file, const pamuso_beatmap* beatmap) {
         length += snprintf(text + length, size - length, "2,%d,%d\n", events.breaks[i].start_time, events.breaks[i].end_time);
     }
     length += snprintf(text + length, size - length, "\n[TimingPoints]\n");
-    for (size_t i = 0; i < beatmap->timingpoints_count; i++) {
-        const pamuso_timingpoint point = beatmap->timingpoints[i];
+    for (size_t i = 0; i < beatmap->timingpoints.count; i++) {
+        const pamuso_timingpoint point = beatmap->timingpoints.timingpoints[i];
         length += snprintf(text + length, size - length, "%.15g,%.15g,%d,%d,%d,%d,%d,%d\n", point.time, point.beat_length,
                            point.meter, point.sample_set, point.sample_index, point.volume, point.uninherited, point.effects);
     }
@@ -92,8 +92,8 @@ bool pamuso_write_beatmap(const char* file, const pamuso_beatmap* beatmap) {
     if (colours.has_slider_border_color) length += snprintf(text + length, size - length, "SliderBorder : %d,%d,%d\n",
         colours.slider_border.red, colours.slider_border.green, colours.slider_border.blue);
     length += snprintf(text + length, size - length, "\n[HitObjects]\n");
-    for (size_t i = 0; i < beatmap->hitobjects_count; i++) {
-        const pamuso_hitobject object = beatmap->hitobjects[i];
+    for (size_t i = 0; i < beatmap->hitobjects.count; i++) {
+        const pamuso_hitobject object = beatmap->hitobjects.hitobjects[i];
         const pamuso_slider slider = object.slider;
         const pamuso_hitsample sample = object.hitsample;
         length += snprintf(text + length, size - length, "%d,%d,%d,%d,%d,", object.position.x, object.position.y,
