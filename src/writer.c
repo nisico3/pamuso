@@ -74,10 +74,12 @@ bool pamuso_write_beatmap(const char* file, const pamuso_beatmap* beatmap) {
         length += snprintf(text + length, size - length, "2,%d,%d\n", events.breaks[i].start_time, events.breaks[i].end_time);
     }
     length += snprintf(text + length, size - length, "\n[TimingPoints]\n");
+
     for (size_t i = 0; i < beatmap->timingpoints.count; i++) {
         const pamuso_timingpoint point = beatmap->timingpoints.timingpoints[i];
+        const int effects_bits = point.effects.kiai + (point.effects.omit_barline << 3);
         length += snprintf(text + length, size - length, "%.15g,%.15g,%d,%d,%d,%d,%d,%d\n", point.time, point.beat_length,
-                           point.meter, point.sample_set, point.sample_index, point.volume, point.uninherited, point.effects);
+                           point.meter, point.sample_set, point.sample_index, point.volume, point.uninherited, effects_bits);
     }
 
     if (colours.combo_colours_count > 0 || colours.has_slider_track_color || colours.has_slider_border_color) {
